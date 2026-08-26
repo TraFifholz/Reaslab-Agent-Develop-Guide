@@ -1,0 +1,101 @@
+schemaVersion: "1.0"
+deliveryId: "<stable-delivery-id>"
+status: "draft" # draft | review | accepted | rejected
+route: "codex-via-reaslab-agent-v1" # codex-via-reaslab-agent-v1 | acp-stdio-v1
+developerKit:
+  version: "<ReasLab Developer Kit version>"
+  sha256: "<64 lowercase hex characters>"
+
+agent:
+  id: "<lowercase-kebab-case>"
+  displayName: "<user-visible name>"
+  version: "<semver or immutable release id>"
+  summary: "<one paragraph>"
+  intendedUsers:
+    - "<user group>"
+  supportedTasks:
+    - id: "<stable-capability-id>"
+      description: "<observable behavior>"
+  nonGoals:
+    - "<explicit unsupported scope>"
+  refusalConditions:
+    - "<condition>"
+  disclaimer: "<required professional/scientific disclaimer or N/A with reason>"
+
+contacts:
+  external:
+    organization: "<required>"
+    productOwner: "<name and email>"
+    engineeringOwner: "<name and email>"
+    securityOwner: "<name and email>"
+    ipLegalOwner: "<name and email>"
+  reaslab:
+    integrationOwner: "<assigned by ReasLab>"
+    platformOwner: "<assigned by ReasLab>"
+    securityOwner: "<assigned by ReasLab>"
+
+source:
+  vcs: "git"
+  repository: "<handover repository or archive identifier>"
+  revision: "<full commit SHA>"
+  signedRelease: "<tag/release or N/A>"
+  sourceArchiveSha256: "<64 lowercase hex characters>"
+  license: "<SPDX expression and source license reference>"
+  maintenanceLevel: "L2" # Standard minimum: ReasLab can modify product workflow/tools/prompts/post-processing.
+  included:
+    - "product source"
+    - "effective instructions/prompts"
+    - "skills/tools/orchestration"
+    - "build/test/package materials"
+    - "fixtures/mocks/docs"
+  excluded:
+    - item: "<item or none>"
+      reason: "<reason>"
+      impact: "<impact>"
+      substituteEvidence: "<evidence>"
+      owner: "<owner>"
+      expires: "YYYY-MM-DD"
+
+build:
+  operatingSystem: "linux"
+  architectures:
+    - "amd64"
+  toolchain: "<exact versions>"
+  bootstrapCommand: "<one documented command>"
+  buildCommand: "<one documented command>"
+  testCommand: "<one documented command>"
+  packageCommand: "<one documented command>"
+  dependencyLocks:
+    - "<path>"
+  allowedRegistries:
+    - "<registry hostname>"
+  networkRequired: false
+
+security:
+  secretsInDelivery: false
+  customerDataInDelivery: false
+  sbom: "sbom/<file>"
+  licenseInventory: "licenses/<file>"
+  threatModel: "docs/threat-model.md"
+  allowedOutboundDomains:
+    - "<domain or none>"
+  dataClassification: "<classification>"
+  retention: "<history/log/artifact/cache retention summary>"
+
+acceptance:
+  representativeCases:
+    - "<case id>"
+  knownDeviations:
+    - id: "<DEV-001 or none>"
+      severity: "<P0|P1|P2>"
+      owner: "<owner>"
+      dueDate: "YYYY-MM-DD"
+  externalReport: "<path>"
+
+approvals:
+  externalProductOwner: "<name/date or pending>"
+  externalEngineeringOwner: "<name/date or pending>"
+  externalIpLegalOwner: "<name/date or pending>"
+  reaslabIntegrationOwner: "<name/date or pending>"
+  reaslabPlatformOwner: "<name/date or pending>"
+  securityOwner: "<name/date or pending>"

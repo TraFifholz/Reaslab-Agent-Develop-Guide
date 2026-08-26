@@ -1,0 +1,55 @@
+schemaVersion: 1
+
+agent:
+  id: "<lowercase-kebab-case-agent-id>"
+  name: "<user-visible name>"
+  description: "<public description; no secret or hidden workflow>"
+
+# Include every role that is user-visible or needs a distinct model binding.
+# Internal helper roles still belong in the source handover even when omitted here.
+roles:
+  - id: "default"
+    name: "Default"
+    description: "<root product role>"
+    model:
+      inheritance: "root"
+      requiredCapabilities: []
+      capabilityPolicy: "warn"
+
+  - id: "<specialist-role-id>"
+    name: "<role name>"
+    description: "<observable responsibility>"
+    model:
+      inheritance: "root"
+      requiredCapabilities:
+        - "reasoning"
+      capabilityPolicy: "warn"
+
+# Empty is valid when the product has no public slash commands.
+commands:
+  - name: "<command-name>"
+    description: "<observable command behavior>"
+
+# Only non-sensitive settings that the running product really consumes.
+configSchema:
+  - key: "conversation-language"
+    name: "Conversation language"
+    description: "Language used for assistant-authored conversation."
+    control: "select"
+    valueType: "string"
+    required: true
+    default: "auto"
+    options:
+      - value: "auto"
+        name: "Automatic"
+      - value: "zh-CN"
+        name: "Chinese"
+      - value: "en"
+        name: "English"
+
+# Rules:
+# - IDs and keys use lowercase kebab-case.
+# - Do not add apiKey, token, password, Authorization, provider profile, file path, or secret.
+# - Do not publish planned roles, commands, or settings before the code consumes them.
+# - This manifest is not a Docker/deployment file and does not replace source handover.
+

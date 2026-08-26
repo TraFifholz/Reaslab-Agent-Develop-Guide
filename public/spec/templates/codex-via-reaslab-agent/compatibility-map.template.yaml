@@ -1,0 +1,124 @@
+schemaVersion: "1.0"
+agentId: "<lowercase-kebab-case-agent-id>"
+agentVersion: "<immutable version>"
+
+hosts:
+  localCodex:
+    testedVersion: "<exact Codex version>"
+    projectInstructions: "AGENTS.md"
+    skillRoots:
+      - ".agents/skills"
+    mcpConfigExample: ".codex/config.toml.example or N/A"
+  reaslabRa:
+    contract: "codex-via-reaslab-agent-v1"
+    adapterOwner: "<assigned by ReasLab>"
+
+mappings:
+  instructions:
+    - id: "root-product-instructions"
+      source: "AGENTS.md"
+      mode: "portable" # portable | mapped | local_only | reaslab_only
+      localBehavior: "<behavior>"
+      reaslabBehavior: "<behavior or mapping target>"
+      knownDifference: "<none or precise difference>"
+      owner: "<external or ReasLab owner>"
+      tests:
+        - "<case id>"
+
+  skills:
+    - id: "<skill-name>"
+      source: ".agents/skills/<skill-name>/SKILL.md"
+      mode: "portable"
+      localBehavior: "<behavior>"
+      reaslabBehavior: "<behavior>"
+      knownDifference: "<none or precise difference>"
+      owner: "<owner>"
+      tests:
+        - "<case id>"
+
+  tools:
+    - id: "<tool-id>"
+      source: "<script, MCP, or service path>"
+      mode: "mapped"
+      inputSchema: "<path>"
+      outputSchema: "<path>"
+      localBehavior: "<how local Codex calls it>"
+      reaslabBehavior: "<required RA mapping, no internal implementation detail>"
+      permissions:
+        readRoots:
+          - "<relative path or none>"
+        writeRoots:
+          - "<relative path or none>"
+        outboundDomains:
+          - "<domain or none>"
+      timeoutSeconds: 60
+      cancellation: "<immediate|best-effort|not-cancellable>"
+      idempotency: "<rule>"
+      knownDifference: "<difference>"
+      owner: "<owner>"
+      tests:
+        - "<case id>"
+
+  roles:
+    - id: "<role-id>"
+      source: "agent.yaml#roles"
+      mode: "mapped"
+      instructionsSource: "<path>"
+      skills:
+        - "<skill-name>"
+      modelCapabilities:
+        - "reasoning"
+      fallback: "inherit-root"
+      filesystem: "<read-only|workspace-write|custom>"
+      knownDifference: "<difference>"
+      owner: "<owner>"
+      tests:
+        - "<case id>"
+
+  settings:
+    - id: "<config-key>"
+      source: "agent.yaml#configSchema"
+      mode: "mapped"
+      localSource: "<env/config/prompt or N/A>"
+      reaslabSource: "user preference supplied by platform"
+      default: "<value>"
+      secret: false
+      knownDifference: "<difference>"
+      owner: "<owner>"
+      tests:
+        - "<case id>"
+
+  artifacts:
+    - id: "<artifact-id>"
+      source: "<producer path/tool>"
+      mode: "portable"
+      pathPattern: "<relative pattern>"
+      mimeTypes:
+        - "<mime>"
+      partialResultRule: "<rule>"
+      integrity: "sha256"
+      tests:
+        - "<case id>"
+
+  lifecycle:
+    sessionResume:
+      mode: "mapped"
+      localBehavior: "<behavior>"
+      reaslabBehavior: "<behavior>"
+      knownDifference: "<difference>"
+      tests:
+        - "<case id>"
+    cancellation:
+      mode: "mapped"
+      localBehavior: "<behavior>"
+      reaslabBehavior: "<behavior>"
+      knownDifference: "<difference>"
+      tests:
+        - "<case id>"
+
+unmappedItems:
+  - id: "<item or none>"
+    impact: "<impact>"
+    decision: "<remove|degrade|switch-to-acp-route|pending>"
+    owner: "<owner>"
+    dueDate: "YYYY-MM-DD"

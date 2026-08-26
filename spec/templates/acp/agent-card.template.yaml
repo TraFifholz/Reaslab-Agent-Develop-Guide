@@ -1,0 +1,43 @@
+schemaVersion: "1.0"
+
+agent:
+  id: "<lowercase-kebab-case-agent-id>"
+  name: "<user-visible name>"
+  version: "<immutable version>"
+  description: "<public description>"
+  inputPlaceholder: "<short prompt shown in the UI>"
+  author:
+    organization: "<organization>"
+    contact: "<support contact>"
+  documentation: "<public or handover documentation reference>"
+  license: "<SPDX expression and contract reference>"
+
+capabilities:
+  - id: "<stable-capability-id>"
+    name: "<name>"
+    description: "<observable behavior>"
+    limitations:
+      - "<limitation>"
+
+inputs:
+  contentTypes:
+    - "text"
+    - "resource_link"
+  maxPromptBytes: 262144
+
+outputs:
+  contentTypes:
+    - "text"
+  artifacts:
+    - id: "<artifact-id or none>"
+      mimeTypes:
+        - "<mime>"
+      maxBytes: 10485760
+
+disclaimer: "<professional/scientific disclaimer or N/A with reason>"
+privacySummary: "<what data is processed and where>"
+support:
+  severityPolicy: "<reference>"
+  serviceWindow: "<window>"
+  endOfSupport: "YYYY-MM-DD"
+

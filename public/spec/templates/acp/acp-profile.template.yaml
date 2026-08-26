@@ -1,0 +1,158 @@
+schemaVersion: "1.0"
+profile: "reaslab-acp-profile-1"
+agentId: "<lowercase-kebab-case-agent-id>"
+agentVersion: "<immutable version>"
+
+protocol:
+  jsonRpc: "2.0"
+  acpProtocolVersion: 1
+  transport: "stdio-jsonl"
+  encoding: "utf-8"
+  maxInboundFrameBytes: 1048576
+  maxOutboundFrameBytes: 1048576
+  tolerateUnknownMeta: true
+
+runtime:
+  platform: "linux/amd64"
+  imageReference: "<reference image tag for comparison; ReasLab builds its own>"
+  referenceImageDigest: "sha256:<digest or pending>"
+  workdir: "/app"
+  command:
+    - "/app/bin/example-agent"
+    - "acp"
+  runAs:
+    uid: 1000
+    gid: 1000
+  workspace:
+    source: "PROJECT_WORKSPACE"
+    access: "read-write"
+    hardcodedPathAllowed: false
+  environment:
+    nonSecret:
+      - name: "LOG_LEVEL"
+        required: false
+        default: "info"
+    secretNames: []
+  resources:
+    minimumCpu: 1
+    recommendedCpu: 4
+    minimumMemoryMiB: 1024
+    recommendedMemoryMiB: 4096
+    temporaryDiskMiB: 2048
+  timeouts:
+    startupSeconds: 30
+    firstUpdateSeconds: 60
+    promptMaximumSeconds: 1800
+    cancelP95Seconds: 5
+    forceTerminateSeconds: 15
+
+methods:
+  initialize: "required"
+  authenticate: "required-compatible-noop-or-declared-auth"
+  sessionNew: "required"
+  sessionLoad: "required"
+  sessionPrompt: "required"
+  sessionCancel: "required-request-and-notification"
+  sessionSetMode: "unsupported" # unsupported | optional | required-by-product
+
+capabilities:
+  loadSession: true
+  prompt:
+    text: true
+    resourceLink: true
+    embeddedContext: false
+    image: false
+    audio: false
+  updates:
+    agentMessageChunk: true
+    agentThoughtChunk: false
+    toolCall: false
+    toolCallUpdate: false
+    plan: false
+    availableCommandsUpdate: false
+    currentModeUpdate: false
+  mcp:
+    stdio: false
+    http: false
+    sse: false
+  clientMethods:
+    fsReadTextFile: false
+    fsWriteTextFile: false
+    terminal: false
+    requestPermission: false
+
+session:
+  persistence: "native" # native | platform-adapter | unsupported-prototype-only
+  storageLocation: "<path/service; no secret>"
+  retention: "<duration and deletion rule>"
+  concurrentSessionsPerProcess: 4
+  concurrentPromptsPerSession: 1
+  missingSessionBehavior: "json-rpc-error"
+  restartBehavior: "<restore or stable failure>"
+
+provider:
+  mode: "reaslab-injected" # reaslab-injected | agent-managed
+  requiredMetaFields:
+    - "model"
+    - "baseUrl"
+    - "apiKey"
+  optionalMetaFields:
+    - "modelId"
+    - "reasoningEffort"
+  ignoredMetaFields:
+    - "parameters"
+  credentials:
+    persist: false
+    log: false
+    forwardToTools: false
+    forwardToExternalServices: false
+
+filesystem:
+  readRoots:
+    - "${PROJECT_WORKSPACE}"
+  writeRoots:
+    - "${PROJECT_WORKSPACE}"
+  symlinkPolicy: "must-remain-within-approved-roots"
+  maximumInputFileBytes: 52428800
+  maximumArtifactBytes: 10485760
+
+network:
+  required: true
+  allowedOutboundDomains:
+    - "<provider domain>"
+  listenPorts: []
+
+observability:
+  stderrFormat: "json-lines"
+  logPromptContent: false
+  logFileContent: false
+  logProviderBodies: false
+  redactKeys:
+    - "apiKey"
+    - "authorization"
+    - "token"
+    - "secret"
+    - "password"
+  commonFields:
+    - "timestamp"
+    - "level"
+    - "agentId"
+    - "agentVersion"
+    - "sessionId"
+    - "requestId"
+    - "event"
+    - "durationMs"
+
+reservedExtensions:
+  longTaskIdentity: false
+  eventCursorReplay: false
+  backgroundPromptAcceptance: false
+  crossProcessActiveTaskResume: false
+
+conformance:
+  command: "<one command>"
+  casesDirectory: "protocol-examples"
+  report: "<path>"
+  expectedPassed: 15
+  expectedFailed: 0
+
