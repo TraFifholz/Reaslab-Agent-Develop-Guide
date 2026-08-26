@@ -2,6 +2,8 @@
 
 面向外部开发团队的 ReasLab Agent 接入规范网站。
 
+在线阅读：[reaslab-agent-developer-guide.ateliarfifholz.chatgpt.site](https://reaslab-agent-developer-guide.ateliarfifholz.chatgpt.site)
+
 当前包含两条标准路线：
 
 - `codex-via-reaslab-agent-v1`：基于 Codex 的 Agent 提交产品包，由 ReasLab 内部通过 RA 适配并接入；
