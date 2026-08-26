@@ -191,15 +191,15 @@ external source revision
 - `agent.yaml` 的公开 manifest 是产品声明，不替代源码交付、平台注册或运行验收；
 - 路线 A 的“本地 Codex 与 ReasLab 双兼容”指共享同一份产品语义和资源，不表示两个宿主逐事件、逐工具、逐模型完全等价。
 
-## 7. “可以马上接入”的含义
+## 7. “接入就绪”的范围
 
-本规范把外部交付物冻结到“接入就绪”，不把它描述为无需我方工作的自动安装包：
+本规范把外部交付物冻结到“接入就绪”，不承诺自动安装：
 
-- 路线 A 收包后，我方仍需完成产品对象到 `reaslab-agent` 的内部映射、镜像装配和 E2E；这是保护内部代码且保持长期可维护所必需的边界；
-- 路线 B 若 ACP conformance 全通过，我方原则上只需在内部登记 Agent ID、精确镜像 digest、workdir、command 和展示信息，再做 ReasLab E2E；不应要求外部团队针对内部源码反复猜测修改；
-- 真正做到“上传交付包后自动注册”，还需要我方把本规范配套的 schema、generated types、mock host、conformance runner 和 manifest-driven registry 发布为带版本和哈希的 Developer Kit。
+- 路线 A 收包后，ReasLab 仍需完成产品对象到 `reaslab-agent` 的内部映射、镜像装配和 E2E；这是保护内部代码和长期可维护性的边界；
+- 路线 B 若 ACP conformance 全通过，ReasLab 原则上只需登记 Agent ID、精确镜像 digest、workdir、command 和展示信息，再做 ReasLab E2E；不要求外部团队针对内部源码反复猜测修改；
+- “上传后自动注册”依赖本规范配套的 schema、generated types、mock host、conformance runner 和 manifest-driven registry，以带版本和哈希的 Developer Kit 发布后才能实现。
 
-在 Developer Kit 尚未冻结前，本 v0.1 是双方评审和首批接入的权威人类可读合同，不应声称已经实现零人工接入。
+在 Developer Kit 冻结前，本 v0.1 是双方评审和首批接入的权威人类可读合同。
 
 ## 8. 文档索引
 

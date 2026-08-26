@@ -29,9 +29,9 @@ export default function CodexGuide() {
   return <SiteShell toc={toc}><article className="doc-inner content">
     <p className="eyebrow">Route A · codex-via-reaslab-agent-v1</p>
     <h1>基于 Codex 的 Agent<br />通过 RA 接入</h1>
-    <p className="lead">外部团队交付一个能在干净 Codex 项目中运行的产品包；ReasLab 在内部完成 RA 映射、产品镜像装配与 ACP 接入。</p>
+    <p className="lead">外部团队交付一个能在干净 Codex 项目中运行的产品包；ReasLab 在内部完成 RA（ReasLab Agent）映射、产品镜像装配与 ACP 接入。</p>
 
-    <section className="content-section" id="scope"><p className="section-kicker">01 · Scope</p><h2>一个产品内核，两个宿主装配</h2>
+    <section className="content-section" id="scope"><p className="section-kicker">01 · Scope</p><h2>产品内核，两种宿主装配</h2>
       <p>这条路线适合主要能力由项目 instructions、skills、MCP、脚本、数据或少量服务组成的 Agent。外部团队不需要、也不能获取 RA 或 ReasLab 内部源码。</p>
       <CodeBlock label="architecture">{`产品语义 / skills / 工具\n├─ 本地 Codex：AGENTS.md + .agents/skills + MCP/config\n└─ ReasLab：内部 RA adapter + product image + ACP`}</CodeBlock>
       <div className="callout"><p className="callout-title">路线判断</p><p>“使用 Codex 模型或 API”不等于路线 A。只有产品能以 Codex 项目包表达主要工作流，且愿意让 RA 承担平台运行时，才选择本路线。</p></div>

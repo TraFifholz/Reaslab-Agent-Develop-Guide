@@ -21,21 +21,21 @@ const delivery=`<agent-id>-delivery/
 ├─ SECURITY.md
 ├─ RELEASE-NOTES.md
 └─ checksums.sha256`;
-const manifest=`schema_version: 1
+const manifest=`schemaVersion: "1.0"
+route: codex-via-reaslab-agent-v1   # or acp-stdio-v1
 agent:
   id: example-agent
   version: 1.0.0
-route: codex-via-reaslab-agent-v1 # or acp-stdio-v1
 source:
-  revision: <immutable-commit-sha>
-  release: <signed-tag-or-release-id>
+  revision: <full-commit-sha>
+  signedRelease: <tag-or-release-id>
 build:
-  command: <clean-room-build-command>
-test:
-  command: <test-command>
-owners:
-  product: <team-or-contact>
-  engineering: <team-or-contact>`;
+  buildCommand: <clean-room-build-command>
+  testCommand: <test-command>
+contacts:
+  external:
+    productOwner: <name-and-email>
+    engineeringOwner: <name-and-email>`;
 const files=[
   ['00-delivery.template.yaml','统一交付 manifest；两条路线都必须填写','/spec/templates/00-delivery.template.yaml'],
   ['agent.template.yaml','路线 A 的公开产品声明','/spec/templates/codex-via-reaslab-agent/agent.template.yaml'],
