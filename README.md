@@ -2,7 +2,7 @@
 
 面向外部开发团队的 ReasLab Agent 接入规范网站。
 
-在线阅读：[reaslab-agent-developer-guide.ateliarfifholz.chatgpt.site](https://reaslab-agent-developer-guide.ateliarfifholz.chatgpt.site)
+在线阅读（GitHub Pages）：[trafifholz.github.io/Reaslab-Agent-Develop-Guide](https://trafifholz.github.io/Reaslab-Agent-Develop-Guide/)
 
 当前包含两条标准路线：
 
@@ -27,6 +27,7 @@ npm run dev
 ```bash
 npm run lint
 npm run build
+npm run build:pages
 ```
 
 ## Structure
@@ -36,6 +37,7 @@ app/          # 文档站页面与组件
 public/spec/  # 网站下载使用的规范与模板
 spec/         # 版本化的完整原始规范
 .openai/      # Sites 发布配置
+.github/      # GitHub Pages 自动部署
 ```
 
 ## Security boundary

@@ -36,13 +36,14 @@ contacts:
   external:
     productOwner: <name-and-email>
     engineeringOwner: <name-and-email>`;
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const files=[
-  ['00-delivery.template.yaml','统一交付 manifest；两条路线都必须填写','/spec/templates/00-delivery.template.yaml'],
-  ['agent.template.yaml','路线 A 的公开产品声明','/spec/templates/codex-via-reaslab-agent/agent.template.yaml'],
-  ['compatibility-map.template.yaml','路线 A 的双宿主差异映射','/spec/templates/codex-via-reaslab-agent/compatibility-map.template.yaml'],
-  ['agent-card.template.yaml','路线 B 的 Agent 展示与运行声明','/spec/templates/acp/agent-card.template.yaml'],
-  ['acp-profile.template.yaml','路线 B 的协议能力与运行 profile','/spec/templates/acp/acp-profile.template.yaml'],
-  ['protocol-examples/README.md','ACP JSONL 样例提交说明','/spec/templates/acp/protocol-examples/README.md'],
+  ['00-delivery.template.yaml','统一交付 manifest；两条路线都必须填写',`${basePath}/spec/templates/00-delivery.template.yaml`],
+  ['agent.template.yaml','路线 A 的公开产品声明',`${basePath}/spec/templates/codex-via-reaslab-agent/agent.template.yaml`],
+  ['compatibility-map.template.yaml','路线 A 的双宿主差异映射',`${basePath}/spec/templates/codex-via-reaslab-agent/compatibility-map.template.yaml`],
+  ['agent-card.template.yaml','路线 B 的 Agent 展示与运行声明',`${basePath}/spec/templates/acp/agent-card.template.yaml`],
+  ['acp-profile.template.yaml','路线 B 的协议能力与运行 profile',`${basePath}/spec/templates/acp/acp-profile.template.yaml`],
+  ['protocol-examples/README.md','ACP JSONL 样例提交说明',`${basePath}/spec/templates/acp/protocol-examples/README.md`],
 ];
 
 export default function Delivery(){return <SiteShell toc={toc}><article className="doc-inner content">
