@@ -3,7 +3,7 @@ import { CodeBlock } from '../components/code-block';
 import { PageFooter, SiteShell } from '../components/site-shell';
 
 export const metadata: Metadata = { title: '交付包与模板' };
-const toc=[{id:'common',label:'统一交付包'},{id:'route-a',label:'路线 A 文件'},{id:'route-b',label:'路线 B 文件'},{id:'templates',label:'下载模板'},{id:'process',label:'接收流程'}];
+const toc=[{id:'common',label:'统一交付包'},{id:'route-a',label:'路线 A 文件'},{id:'route-b',label:'路线 B 文件'},{id:'templates',label:'下载模板'},{id:'tools',label:'实验性工具'},{id:'process',label:'接收流程'}];
 const delivery=`<agent-id>-delivery/
 ├─ delivery.yaml
 ├─ source/
@@ -62,7 +62,12 @@ export default function Delivery(){return <SiteShell toc={toc}><article classNam
     <div>{files.map(([name,desc,href])=><div className="download-row" key={name}><div className="download-meta"><div className="download-name">{name}</div><p className="download-desc">{desc}</p></div><a className="button" href={href} download>下载</a></div>)}</div>
     <div className="callout green"><p className="callout-title">完整原始规范</p><p>网站提供快速阅读层；仓库的 <code className="inline">spec/</code> 目录保留完整 Markdown 规范与模板，作为评审和版本差异的权威文本。</p></div>
   </section>
-  <section className="content-section" id="process"><p className="section-kicker">05 · Intake Gates</p><h2>收包后的标准流程</h2>
+  <section className="content-section" id="tools"><p className="section-kicker">05 · Experimental Tooling</p><h2>Agent Migrator</h2>
+    <p><a href="https://github.com/glhglhglh6/Agent-Migrator" target="_blank" rel="noreferrer"><strong>Agent Migrator ↗</strong></a> 是第三方维护的开源迁移 MVP，可识别 Codex 与部分 ReasLab Agent 项目，生成迁移计划、中间表示和两条标准路线的交付草稿。</p>
+    <div className="callout warn"><p className="callout-title">仅用于辅助准备</p><p>当前审查基线为 <a href="https://github.com/glhglhglh6/Agent-Migrator/commit/235d406d4bb53bead68bdbc2ff27192639ed542e" target="_blank" rel="noreferrer"><code className="inline">235d406</code></a>。生成结果必须按本规范逐项人工复核；使用前应移除源仓库中的凭据和客户数据，并对输出目录再次进行 Secret 扫描。工具的 <code className="inline">verify</code> 或 <code className="inline">roundtrip</code> 通过，不代表已完成 clean-room、ACP conformance、内部集成或 ReasLab E2E。</p></div>
+    <ul className="checklist"><li>优先使用 <code className="inline">detect</code> 和 <code className="inline">plan</code> 盘点项目与选择路线</li><li><code className="inline">convert</code> 的输出始终按 draft 处理，不得直接提交生产验收</li><li>不得用自动生成的 manifest、能力声明或协议样例替代实现证据</li><li>正式交付仍以本页模板、完整 Markdown 规范和 G0–G4 验收清单为准</li></ul>
+  </section>
+  <section className="content-section" id="process"><p className="section-kicker">06 · Intake Gates</p><h2>收包后的标准流程</h2>
     <div className="table-wrap"><table><thead><tr><th>Gate</th><th>通过条件</th></tr></thead><tbody><tr><td>G0 · 范围与权利</td><td>route、源码边界、维护权、数据和例外已冻结</td></tr><tr><td>G1 · Clean-room</td><td>非原作者从交付包完成 build/test/package/run</td></tr><tr><td>G2 · 外部合同</td><td>本地 Codex 评测或 ACP conformance 全通过</td></tr><tr><td>G3 · 内部集成</td><td>RA 映射或 ACP 注册完成，内部源码没有外泄</td></tr><tr><td>G4 · ReasLab E2E</td><td>真实链路、隔离、取消、恢复、产物与回滚通过</td></tr></tbody></table></div>
     <CodeBlock label="required provenance">{`external source revision\n  → ReasLab internal adapter / registration revision\n  → built image digest\n  → agent manifest / ACP profile digest\n  → runtime test evidence`}</CodeBlock>
   </section><PageFooter />
