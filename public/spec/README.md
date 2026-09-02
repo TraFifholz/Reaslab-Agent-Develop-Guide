@@ -142,6 +142,18 @@ source/
 
 模板和完整要求见 [`02-generic-agent-via-acp.md`](02-generic-agent-via-acp.md)。
 
+### 3.3 实验性辅助工具
+
+第三方开源项目 [Agent Migrator](https://github.com/glhglhglh6/Agent-Migrator) 可以识别 Codex 与部分 ReasLab Agent 项目，并生成迁移计划、中间表示和两条标准路线的交付草稿。当前审查基线为提交 [`235d406`](https://github.com/glhglhglh6/Agent-Migrator/commit/235d406d4bb53bead68bdbc2ff27192639ed542e)。
+
+该工具不属于 ReasLab Developer Kit，也不是官方验收器。使用时必须遵守以下边界：
+
+- 优先使用 `detect` 和 `plan` 做项目盘点与路线选择；
+- `convert` 输出始终视为 `draft`，必须按本规范逐项人工复核；
+- 使用前移除源仓库中的凭据和客户数据，并对输出目录再次执行 Secret 扫描；
+- 自动生成的 manifest、能力声明和协议样例不得替代实现证据；
+- `verify` 或 `roundtrip` 通过不代表完成 G1 clean-room、G2 合同测试、G3 内部集成或 G4 ReasLab E2E。
+
 ## 4. 接收后的标准流程
 
 | Gate | 负责人 | 通过条件 |
