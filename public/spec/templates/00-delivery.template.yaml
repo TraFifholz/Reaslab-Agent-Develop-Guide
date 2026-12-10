@@ -1,101 +1,57 @@
-schemaVersion: "1.0"
-deliveryId: "<stable-delivery-id>"
-status: "draft" # draft | review | accepted | rejected
-route: "codex-via-reaslab-agent-v1" # codex-via-reaslab-agent-v1 | acp-stdio-v1
-developerKit:
-  version: "<ReasLab Developer Kit version>"
-  sha256: "<64 lowercase hex characters>"
+schemaVersion: "2.0"
+deliveryId: "<agent-id>-v<x.y.z>"
+route: "ra-package-v1" # ra-package-v1 | codex-via-reaslab-agent-v1 | acp-stdio-v1
 
 agent:
   id: "<lowercase-kebab-case>"
-  displayName: "<user-visible name>"
-  version: "<semver or immutable release id>"
-  summary: "<one paragraph>"
-  intendedUsers:
-    - "<user group>"
+  displayName: "<面向用户的展示名称>"
+  version: "0.1.0"
+  summary: "<一句话概括该领域 Agent 解决的核心问题>"
+  attribution:
+    organization: "<研发单位全称，用于平台署名展示>"
+    teamOrAuthors: "<核心团队或作者署名>"
+    citation: "<可选：建议引用文献或项目链接>"
   supportedTasks:
-    - id: "<stable-capability-id>"
-      description: "<observable behavior>"
+    - "<典型任务 1>"
+    - "<典型任务 2>"
   nonGoals:
-    - "<explicit unsupported scope>"
-  refusalConditions:
-    - "<condition>"
-  disclaimer: "<required professional/scientific disclaimer or N/A with reason>"
+    - "<明确不支持的场景>"
+  disclaimer: "<专业或科学使用说明，无则填 N/A>"
 
 contacts:
-  external:
-    organization: "<required>"
-    productOwner: "<name and email>"
-    engineeringOwner: "<name and email>"
-    securityOwner: "<name and email>"
-    ipLegalOwner: "<name and email>"
+  partner:
+    domainOwner: "<业务/领域负责人姓名与邮箱>"
+    techOwner: "<技术联系人姓名与邮箱>"
   reaslab:
-    integrationOwner: "<assigned by ReasLab>"
-    platformOwner: "<assigned by ReasLab>"
-    securityOwner: "<assigned by ReasLab>"
+    evaluationOwner: "<由北大 ReasLab 团队指派>"
 
 source:
-  vcs: "git"
-  repository: "<handover repository or archive identifier>"
-  revision: "<full commit SHA>"
-  signedRelease: "<tag/release or N/A>"
-  sourceArchiveSha256: "<64 lowercase hex characters>"
-  license: "<SPDX expression and source license reference>"
-  maintenanceLevel: "L2" # Standard minimum: ReasLab can modify product workflow/tools/prompts/post-processing.
-  included:
-    - "product source"
-    - "effective instructions/prompts"
-    - "skills/tools/orchestration"
-    - "build/test/package materials"
-    - "fixtures/mocks/docs"
-  excluded:
-    - item: "<item or none>"
-      reason: "<reason>"
-      impact: "<impact>"
-      substituteEvidence: "<evidence>"
-      owner: "<owner>"
-      expires: "YYYY-MM-DD"
+  vcs: "git" # git | archive
+  repository: "<交付仓库或压缩包名称>"
+  revision: "<完整 Git commit SHA 或 tag>"
+  archiveSha256: "<若以压缩包交付，填 64 位小写 SHA-256，否则填 N/A>"
+  license: "<主源码许可证，如 MIT / Apache-2.0 / 合作协议约定>"
+  gplDependencies:
+    used: false # 若使用 GPL/AGPL 求解器，设为 true 并说明独立进程隔离方式
+    isolationMethod: "<例如：独立进程 MCP Server (mcp-servers/xxx) 或 N/A>"
 
-build:
-  operatingSystem: "linux"
-  architectures:
-    - "amd64"
-  toolchain: "<exact versions>"
-  bootstrapCommand: "<one documented command>"
-  buildCommand: "<one documented command>"
-  testCommand: "<one documented command>"
-  packageCommand: "<one documented command>"
+environment:
+  operatingSystem: "linux/amd64"
+  runtime: "<如 Python 3.12 / Rust 1.8x / C++20>"
   dependencyLocks:
-    - "<path>"
-  allowedRegistries:
-    - "<registry hostname>"
-  networkRequired: false
+    - "<依赖锁文件路径，如 requirements.lock 或 pyproject.toml>"
+  setupCommand: "<干净环境安装或构建命令>"
+  testCommand: "<本地自测命令>"
+  externalResources:
+    - name: "<可选：外部模型权重/商业求解器/算力服务，无则删除本项>"
+      versionOrDigest: "<精确版本或 SHA-256>"
+      license: "<许可证>"
+      fallbackBehavior: "<不可用时的提示或替代方案>"
 
-security:
-  secretsInDelivery: false
-  customerDataInDelivery: false
-  sbom: "sbom/<file>"
-  licenseInventory: "licenses/<file>"
-  threatModel: "docs/threat-model.md"
-  allowedOutboundDomains:
-    - "<domain or none>"
-  dataClassification: "<classification>"
-  retention: "<history/log/artifact/cache retention summary>"
-
-acceptance:
-  representativeCases:
-    - "<case id>"
-  knownDeviations:
-    - id: "<DEV-001 or none>"
-      severity: "<P0|P1|P2>"
-      owner: "<owner>"
-      dueDate: "YYYY-MM-DD"
-  externalReport: "<path>"
-
-approvals:
-  externalProductOwner: "<name/date or pending>"
-  externalEngineeringOwner: "<name/date or pending>"
-  externalIpLegalOwner: "<name/date or pending>"
-  reaslabIntegrationOwner: "<name/date or pending>"
-  reaslabPlatformOwner: "<name/date or pending>"
-  securityOwner: "<name/date or pending>"
+verification:
+  smokeExample: "examples/smoke/"
+  typicalExample: "examples/typical/"
+  edgeExample: "examples/edge/"
+  deterministicChecker: "<确定性校验脚本路径，如 skills/xxx/scripts/verify.py>"
+  knownLimitations:
+    - "<已知局限或待优化项>"

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "pkg_domain_example",
+  "name": "Example Domain Modeling",
+  "description": "Formulate, solve, and independently verify domain tasks with deterministic tools.",
+  "skills": [
+    "domain-workflow",
+    "domain-verify"
+  ],
+  "subagents": [
+    "domain-worker",
+    "domain-verifier"
+  ],
+  "configSchema": {
+    "timeLimitSeconds": {
+      "label": "Solver time limit (seconds)",
+      "type": "integer",
+      "default": 120,
+      "minimum": 10,
+      "maximum": 1800,
+      "description": "Maximum wall-clock time budget per deterministic solver run."
+    },
+    "verification": {
+      "label": "Verification mode",
+      "type": "select",
+      "default": "independent",
+      "choices": [
+        "independent",
+        "self"
+      ],
+      "description": "Use a fresh read-only verifier role after producing candidate results, or self-check on trivial questions."
+    },
+    "maxRevisions": {
+      "label": "Maximum rework rounds",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Maximum revision rounds if independent verification returns FAIL."
+    }
+  },
+  "skillGates": {
+    "domain-verify": {
+      "setting": "verification",
+      "equals": "independent"
+    }
+  },
+  "instructions": "Use the effective settings in resolved_package_configuration. For multi-step file tasks, organize work under work/<short-task-name>/ and keep Task.md (goal, inputs, assumptions) and Progress.md (completed evidence, blockers). Only the root session writes shared summary files. Delegate heavy execution to domain-worker and independent checking to domain-verifier when verification=independent. Report status labels honestly and cite verified script outputs."
+}

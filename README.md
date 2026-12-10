@@ -1,45 +1,25 @@
-# ReasLab Agent Developer Guide
+# ReasLab 领域智能体开发与合作手册
 
-面向外部开发团队的 ReasLab Agent 接入规范网站。
+在线阅读地址：https://trafifholz.github.io/Reaslab-Agent-Develop-Guide/
 
-在线阅读（GitHub Pages）：[trafifholz.github.io/Reaslab-Agent-Develop-Guide](https://trafifholz.github.io/Reaslab-Agent-Develop-Guide/)
+本仓库托管 **ReasLab 领域智能体开发与合作手册（v0.2）** 的完整 Markdown 原文（`spec/`）及静态文档站源码（Next.js 静态导出，通过 GitHub Actions 自动部署至 GitHub Pages）。
 
-当前包含两条标准路线：
+## 手册结构
 
-- `codex-via-reaslab-agent-v1`：基于 Codex 的 Agent 提交产品包，由 ReasLab 内部通过 RA 适配并接入；
-- `acp-stdio-v1`：其他 Agent 实现 ReasLab ACP Profile 1，以 JSON-RPC 2.0 / JSONL over stdio 直接接入。
+- `spec/README.md`：手册目录主页
+- `spec/01-collaboration.md`：第 1 章 合作方式与路线选择
+- `spec/02-quickstart.md`：第 2 章 10 分钟快速上手
+- `spec/03-building-domain-agent.md`：第 3 章 领域智能体开发指南
+- `spec/04-testing-and-release.md`：第 4 章 测试、联合复测与上线（含自动化自检脚本占位）
+- `spec/05-package-reference.md`：第 5 章 能力包文件格式参考
+- `spec/06-acp-reference.md`：第 6 章 独立运行时 ACP 协议参考
+- `spec/07-source-and-compliance.md`：第 7 章 源码、署名与安全约定
+- `spec/ACCEPTANCE-CHECKLIST.md`：附录 A 上线前核对单
+- `spec/templates/`：附录 B 交付模板文件
 
-网站提供快速阅读层；[`spec/`](spec/) 保留完整 Markdown 规范、验收清单和可复制模板。后续 RA API Reference 可以沿现有文档信息架构扩展。
-
-## Local development
-
-要求 Node.js 22.13+。
-
-```bash
-npm install
-npm run dev
-```
-
-打开 `http://localhost:3000`。
-
-## Verification
+## 本地构建
 
 ```bash
-npm run lint
-npm run build
-npm run build:pages
+npm ci
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/Reaslab-Agent-Develop-Guide npm run build:pages
 ```
-
-## Structure
-
-```text
-app/          # 文档站页面与组件
-public/spec/  # 网站下载使用的规范与模板
-spec/         # 版本化的完整原始规范
-.openai/      # Sites 发布配置
-.github/      # GitHub Pages 自动部署
-```
-
-## Security boundary
-
-本仓库只包含公开接入合同、模板和示例，不包含 ReasLab、RA、IIPE 的内部源码、生产配置或凭据。外部交付包不得提交任何 API key、token、用户数据或其他 Secret。
