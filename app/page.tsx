@@ -129,7 +129,7 @@ export default function Home() {
               <ul>
                 <li>
                   <Link href="/guide">第 3 章 领域智能体开发指南</Link>
-                  <span>工具与大模型分工、Skill/审查、独立进程 MCP、HTML 预览、本地 Codex 调试</span>
+                  <span>工具与大模型分工、Skill/审查、独立进程 MCP、HTML 预览与运行环境注意点</span>
                 </li>
                 <li>
                   <Link href="/testing">第 4 章 测试、联合复测与上线</Link>

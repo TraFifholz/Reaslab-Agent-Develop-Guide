@@ -36,6 +36,7 @@ ReasLab 面向高校、科研院所与行业团队开放合作。合作团队可
 - **我手里有算法或脚本，想先动手跑出一个例子**：直接看 [第 2 章 10 分钟快速上手](02-quickstart.md)。
 - **我的算法是 C++ / Fortran / CUDA，或者依赖 GPL 求解器**：看 [第 3 章 §3.4 用独立进程 MCP 封装算法与求解器](03-building-domain-agent.md#34-用独立进程-mcp-封装算法与求解器)。
 - **我已经有自己完整的独立 Agent 框架，想直接接到 ReasLab**：看 [第 6 章 独立运行时 ACP 协议参考](06-acp-reference.md)。
+- **在 ReasLab 里编译 LaTeX、跑 Python 或画图时有哪些环境注意点**：看 [第 3 章 §3.7 ReasLab 运行环境常见注意点](03-building-domain-agent.md#37-reaslab-运行环境常见注意点)。
 - **已经开发好了，准备打包提交上线**：看 [第 4 章 测试、联合复测与上线](04-testing-and-release.md) 和 [附录 A：上线前核对单](ACCEPTANCE-CHECKLIST.md)。
 
 ---

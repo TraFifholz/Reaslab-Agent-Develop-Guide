@@ -112,6 +112,45 @@
 
 ---
 
+## 3.7 ReasLab 运行环境常见注意点
+
+下面几条是我们在把本地脚本迁移到 ReasLab 线上环境时最容易碰到的环境差异，提前避开可以省去不少排查时间：
+
+### 1. LaTeX 编译：统一使用 `latexmk`，不要直接调用底层编译器
+
+ReasLab 平台的 TeX 执行通道统一通过 `latexmk` 托管编译缓存、PDF 发布与 SyncTeX 定位：
+
+- **不支持直接调用** `pdflatex`、`xelatex`、`lualatex`、`bibtex`、`biber`（平台会直接拒绝执行），也未内置 `tectonic`。
+- **正确写法**：始终调用 `latexmk`，显式传入 `.tex` 文件相对路径，并通过参数切换底层引擎（参考文献由 `latexmk` 自动调度）：
+  ```bash
+  # 英文文档（pdfLaTeX）
+  latexmk -pdf paper/main.tex
+
+  # 中文文档（含 ctex / xeCJK，使用 XeLaTeX）
+  latexmk -xelatex paper/main.tex
+  ```
+- **不要手动覆盖输出目录**：避免传 `-outdir` / `-auxdir` 改写平台路径；交给平台默认处理即可自动把 PDF 与 SyncTeX 发布到 `.tex` 同级目录，并同步触发 IDE 预览和正反向定位。
+- **Linux 字体兼容**：云端环境没有 Windows/macOS 商业字体（如 SimSun、SimHei、Microsoft YaHei）。中文 LaTeX 请使用 `ctex` 默认字库或 Noto CJK 字体，避免写死本机字体名。
+
+### 2. Python 环境、工作目录与常用库差异
+
+- **不要假设当前目录自动位于子目录**：平台执行 Python 脚本时工作目录可能是项目根目录，脚本请通过命令行参数（如 `--input`、`--out`）显式接收路径，不要把相对路径写死在子目录下。
+- **默认按离线环境设计**：平台主 Python 环境（Python 3.12）已预装常用科学计算库（NumPy、SciPy、Pandas 2.x、Matplotlib 等）与多种主流优化求解器，但运行期可能断网，不要依赖脚本启动时现场 `pip install`。
+- **避开 Pandas 3 专有写法和 AGPL PDF 库**：请保持兼容 Pandas 2.x 语法；如需解析或渲染 PDF，平台默认未安装 `pdftotext` / `pdftoppm` / `tesseract` 系统命令，也不建议依赖 AGPL 许可的 `PyMuPDF`（`fitz`），推荐改用纯 Python 且许可证宽松的 `pypdfium2` 或 `pdfminer.six`。
+- **无头绘图设置**：使用 Matplotlib 出图时建议在脚本开头设置非交互后端（`matplotlib.use("Agg")` 或 `MPLBACKEND=Agg`），避免在无显示器的 Linux 容器里报图形后端错误；中文图例优先使用 Noto CJK 等 Linux 常见字体。
+
+### 3. 只读审查角色与联网/视觉能力
+
+- **只读角色（`read_only`）离线且不可写项目目录**：审查脚本不要试图修改项目文件或联网安装依赖；建议直接把检查结果以 JSON 输出到标准输出（或写入进程临时目录），由主会话汇总落盘。
+- **不把联网搜索或视觉输入当成必有前提**：部分部署环境或模型配置下，Web 检索与图片理解能力可能不可用。Skill 在这些能力缺失时应明确告知限制或走离线替代流程，不要静默失败。
+
+### 4. 容器权限与临时路径
+
+- 所有任务均以非 root 用户在 Linux 容器内运行，不要读写 `/root` 或其他用户目录。
+- 避免把中间结果写死到全局固定路径（如 `/tmp/output.json`），应放在当前任务目录下或使用 `tempfile` 生成隔离临时目录，防止并发会话互相覆盖。
+
+---
+
 ## 相关主题
 
 - [第 2 章 10 分钟快速上手](02-quickstart.md) —— 回顾最小可运行示例
